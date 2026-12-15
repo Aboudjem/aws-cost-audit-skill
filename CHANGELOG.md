@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.6] - 2026-12-16
+
+### Fixed
+
+- The findings validator and summary now reject empty files and multiple JSON documents.
+  Missing or malformed inputs name the file, the required fields and a sample to follow.
+
 ## [0.4.5] - 2026-11-17
 
 A clearer first screen, an install command per agent, and new pictures. No change to the scripts.
@@ -291,6 +298,7 @@ Initial release.
   preview card, and a CI workflow that validates frontmatter, JSON, links, and scans for hardcoded
   prices, account IDs, and secrets.
 
+[0.4.6]: https://github.com/Aboudjem/aws-cost-audit-skill/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/Aboudjem/aws-cost-audit-skill/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/Aboudjem/aws-cost-audit-skill/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/Aboudjem/aws-cost-audit-skill/compare/v0.4.2...v0.4.3
