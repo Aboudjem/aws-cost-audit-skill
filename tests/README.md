@@ -10,7 +10,7 @@ network call is made. The suite exercises the pure-bash helpers in
 bash tests/smoke.sh
 ```
 
-Expected output: `Results: 62 passed, 0 failed` and exit code `0`.
+Expected output: `Results: 183 passed, 0 failed` and exit code `0`.
 
 ## What is tested
 

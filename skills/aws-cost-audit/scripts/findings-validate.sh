@@ -26,7 +26,7 @@
 #   0  the file satisfies the contract; prints one [OK] line with the count
 #   1  it does not; prints one [FAIL] line per problem, including every
 #      top-level problem, not only the first
-#   2  it could not be checked at all (no file, not JSON-readable, or jq is not
+#   2  it could not be checked at all (no readable file, or jq is not
 #      installed); prints [ERROR]. Never a pass.
 #
 # Read-only. Changes nothing, has no --apply flag.
@@ -78,13 +78,18 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 2
 fi
 
-if [ ! -f "$FILE" ]; then
-  err "No such file: $FILE"
+FORMAT_HINT="Provide one JSON object with a schema_version string and a findings array. See examples/sample-findings.json."
+if [ ! -f "$FILE" ] || [ ! -r "$FILE" ]; then
+  err "Cannot read file: $FILE. Check the path and permissions. $FORMAT_HINT"
   exit 2
 fi
 
-if ! jq empty "$FILE" >/dev/null 2>&1; then
-  printf '[FAIL] %s is not valid JSON\n' "$FILE"
+# jq normally accepts empty input and consecutive documents as a valid stream.
+if ! DOCUMENTS="$(jq -n 'reduce inputs as $doc (0; . + 1)' "$FILE" 2>/dev/null)"; then
+  printf '[FAIL] %s is not valid JSON. %s\n' "$FILE" "$FORMAT_HINT"
+  exit 1
+elif [ "$DOCUMENTS" -ne 1 ]; then
+  printf '[FAIL] %s contains %s JSON documents. %s\n' "$FILE" "$DOCUMENTS" "$FORMAT_HINT"
   exit 1
 fi
 

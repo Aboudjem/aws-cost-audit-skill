@@ -486,6 +486,25 @@ if command -v jq >/dev/null 2>&1; then
   assert_eq "findings-validate: good fixture exits 0" "$FV1_RC" "0"
   assert_contains "findings-validate: counts the findings" "$FV1_OUT" "3 finding(s)"
 
+  # jq accepts a stream of zero or more documents. A report needs exactly one.
+  INPUT_DIR="$(mktemp -d)"
+  printf '  \n' > "$INPUT_DIR/empty.json"
+  cat "$FIX_GOOD" "$FIX_GOOD" > "$INPUT_DIR/combined.json"
+  printf 'service,amount\n' > "$INPUT_DIR/bill.csv"
+  for file in empty.json combined.json bill.csv missing.json; do
+    expected=1
+    if [ "$file" = missing.json ]; then expected=2; fi
+    rc=0
+    out=$(bash "$HERE/../skills/aws-cost-audit/scripts/findings-summary.sh" \
+      "$INPUT_DIR/$file" 2>"$INPUT_DIR/error") || rc=$?
+    assert_eq "findings-summary: $file exits $expected" "$rc" "$expected"
+    assert_eq "findings-summary: no verdict for $file" "${#out}" "0"
+    assert_contains "findings-summary: $file names the input" "$(cat "$INPUT_DIR/error")" "$file"
+    assert_contains "findings-summary: $file explains the required format" \
+      "$(cat "$INPUT_DIR/error")" "Provide one JSON object with a schema_version string and a findings array"
+  done
+  rm -rf "$INPUT_DIR"
+
   # 31. The bad fixture fails, and every planted problem is named.
   FV2_RC=0
   FV2_OUT=$(bash "$VALIDATE" "$FIX_BAD" 2>&1) || FV2_RC=$?
