@@ -78,7 +78,7 @@ if ! command -v jq >/dev/null 2>&1; then
   exit 2
 fi
 
-FORMAT_HINT="Provide one JSON object with a schema_version string and a findings array. See examples/sample-findings.json."
+FORMAT_HINT="Provide one JSON object with a schema_version string and a findings array. See the sample at https://github.com/Aboudjem/aws-cost-audit-skill/blob/main/examples/sample-findings.json."
 if [ ! -f "$FILE" ] || [ ! -r "$FILE" ]; then
   err "Cannot read file: $FILE. Check the path and permissions. $FORMAT_HINT"
   exit 2
