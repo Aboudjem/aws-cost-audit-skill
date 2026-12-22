@@ -60,7 +60,8 @@ There is no direct-from-this-repo plugin path. This repo ships no
 supported. It now delegates to `npx skills add` with the matching agent code:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/install.sh | bash -s codex
+git clone https://github.com/Aboudjem/aws-cost-audit-skill && cd aws-cost-audit-skill   # read install.sh, then run it
+./install.sh codex
 ```
 
 | Platform id | skills CLI agent code |

@@ -17,7 +17,7 @@
 #
 # Usage:
 #   ./install.sh <platform> [--update | --uninstall] [--legacy] [--project]
-#   curl -fsSL https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/install.sh | bash -s <platform>
+#   git clone https://github.com/Aboudjem/aws-cost-audit-skill && cd aws-cost-audit-skill && ./install.sh <platform>
 #
 # Platforms: gemini codex opencode pi vibe vscode copilot trae
 #            openclaw antigravity hermes cline kimi   (or: all)
@@ -55,7 +55,7 @@ AWS Cost Audit installer
 
 Usage:
   install.sh <platform> [--update | --uninstall] [--legacy] [--project]
-  curl -fsSL https://raw.githubusercontent.com/Aboudjem/aws-cost-audit-skill/main/install.sh | bash -s <platform>
+  git clone https://github.com/Aboudjem/aws-cost-audit-skill && cd aws-cost-audit-skill && ./install.sh <platform>
 
 Platforms:
   ${ALL_IDS[*]}
